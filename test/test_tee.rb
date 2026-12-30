@@ -44,7 +44,10 @@ class TeeTest < Minitest::Test
     tee.info { 'info message' }
     tee.warn { 'warn message' }
     tee.error { 'error message' }
-    expected = "debug message\ninfo message\nwarn message\nerror message\n"
+    tee.fatal { 'fatal message' }
+    expected =
+      "debug message\ninfo message\nwarn message\n" \
+      "error message\nfatal message\n"
     assert_equal(expected, first.to_s)
     assert_equal(expected, second.to_s)
   end
