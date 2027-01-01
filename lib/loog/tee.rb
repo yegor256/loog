@@ -54,4 +54,12 @@ class Loog::Tee
   def error?
     @logs.any?(&:error?)
   end
+
+  def fatal(msg = nil, &block)
+    @logs.each { |g| g.fatal(msg, &block) }
+  end
+
+  def fatal?
+    @logs.any?(&:fatal?)
+  end
 end
