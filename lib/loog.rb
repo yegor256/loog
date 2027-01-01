@@ -100,14 +100,7 @@ module Loog
     # @param [String] level The level of logging
     # @param [String] formatter The formatter
     def initialize(level: Logger::DEBUG, formatter: Loog::SHORT)
-      super(
-        $stdout,
-        level: level,
-        formatter: proc do |severity, time, target, msg|
-          @lines.push(formatter.call(severity, time, target, msg))
-          ''
-        end
-      )
+      super($stdout, level: level, formatter: formatter)
       @lines = []
     end
 
@@ -118,6 +111,13 @@ module Loog
 
     def to_s
       @lines.map { |s| TO_UTF8.call(s) }.join
+    end
+
+    private
+
+    define_method(:format_message) do |sev, time, progname, msg|
+      @lines.push(super(sev, time, progname, msg))
+      ''
     end
   end
 end
